@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<title>Pagamento — Luce di Fede</title>
+<script src="https://js.stripe.com/v3/"></script>
+<style>
+:root{
+  --notte:#14213d;
+  --sabbia:#fbf7ee;
+  --bianco:#ffffff;
+  --testo:#1d2433;
+  --grigio:#4a5263;
+  --linea:#d9ccae;
+  --squalo:#7c5712;
+  --corallo:#e2b558;
+  --ok:#1d6b45;
+  --font:'Lato',system-ui,-apple-system,Arial,sans-serif;
+}
+@font-face{font-family:'Lato';font-weight:400;font-display:swap;src:url(fonts/lato-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Lato';font-weight:700;font-display:swap;src:url(fonts/lato-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-weight:700;font-display:swap;src:url(fonts/lora-latin-700-normal.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--sabbia);color:var(--testo);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--squalo)}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:#14213d}
+.marca{font-family:Lora,Georgia,serif;font-weight:700;font-size:22px;color:#fff;text-decoration:none}
+.indietro{font-size:16px;color:#fff}
+
+.wrap{max-width:980px;margin:0 auto;padding:22px 18px 60px}
+.cols{display:grid;gap:22px}
+@media(min-width:880px){.cols{grid-template-columns:1.25fr .85fr;gap:44px;align-items:start}}
+@media(max-width:879px){.riepilogo{order:-1}}
+
+h1{font-family:Lora,Georgia,serif;font-size:28px;margin-bottom:20px;color:var(--notte)}
+h2{font-size:17px;color:var(--notte);margin:28px 0 12px}
+h2:first-of-type{margin-top:0}
+
+/* riepilogo */
+.riepilogo{background:var(--bianco);border:1px solid var(--linea);border-radius:16px;padding:18px 20px}
+@media(min-width:880px){.riepilogo{position:sticky;top:24px}}
+.righe{padding-bottom:6px;border-bottom:1px solid var(--linea)}
+.riga-prod{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.riga-prod .pr{margin-left:auto;font-weight:700;font-size:14px;white-space:nowrap}
+.mini .em{display:flex;width:100%;height:100%;align-items:center;justify-content:center;font-size:24px}
+.modifica{display:inline-block;font-size:13px;margin:4px 0 2px}
+.mini{width:62px;height:62px;border-radius:11px;flex:0 0 62px;background:var(--sabbia);overflow:hidden}
+.mini img{width:100%;height:100%;object-fit:cover}
+.riga-prod .nome{font-weight:800;font-size:15px;color:var(--notte)}
+.riga-prod .var{font-size:13px;color:var(--grigio);margin-top:2px}
+.tot-riga{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;margin-top:11px;color:var(--grigio)}
+.tot-riga.finale{color:var(--notte);font-size:19px;font-weight:800;border-top:1px solid var(--linea);padding-top:13px;margin-top:14px}
+.gratis{color:var(--ok);font-weight:700}
+
+/* form */
+.campo{margin-bottom:14px}
+.campo label{display:block;font-size:16px;font-weight:700;margin-bottom:7px;color:var(--notte)}
+input[type=text],input[type=email],input[type=tel],select{
+  width:100%;background:var(--bianco);
+  border:1px solid var(--linea);border-radius:11px;
+  padding:15px;font-size:18px;color:var(--testo);
+  font-family:var(--font);outline:none;transition:.15s;
+}
+input::placeholder{color:#a3acb9}
+input:focus{border-color:var(--squalo);box-shadow:0 0 0 3px rgba(59,143,214,.15)}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+#payment-element{margin-top:6px}
+
+.paga{
+  width:100%;margin-top:22px;
+  background:var(--corallo);color:#0e1830;
+  border:0;border-radius:14px;padding:19px;
+  font-size:20px;font-weight:700;cursor:pointer;font-family:var(--font);
+  }
+.paga:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+.nota{margin-top:14px;font-size:15px;color:var(--grigio);text-align:center}
+.errore{margin-top:14px;background:#fff0f0;border:1px solid #f5c2c2;color:#b42318;padding:13px 15px;border-radius:11px;font-size:17px;display:none}
+.caricamento{color:var(--grigio);font-size:17px;padding:30px 0;text-align:center}
+.spinner{display:inline-block;width:15px;height:15px;border:2px solid rgba(14,24,48,.25);border-top-color:#0e1830;border-radius:50%;animation:gira .7s linear infinite;vertical-align:-2px;margin-right:7px}
+@keyframes gira{to{transform:rotate(360deg)}}
+.riepilogo .nome{font-size:17px}
+.riepilogo .var{font-size:15px}
+.riepilogo .tot-riga:not(.finale){font-size:17px}
+.riepilogo .modifica{font-size:16px}
+</style>
+</head>
+<body data-no-cart>
+
+<header>
+  <a class="marca" href="index.html">✝ Luce di Fede</a>
+  <a class="indietro" href="index.html">← Torna al negozio</a>
+</header>
+
+<div class="wrap">
+  <div class="cols">
+
+    <div>
+      <h1>Completa l'ordine</h1>
+      <p style="margin:-8px 0 20px;color:#4a5263">È un regalo? Scrivi la <b>tua</b> email e il nome e l'indirizzo di chi lo riceve.</p>
+      <form id="form-pagamento">
+
+        <h2>La tua email</h2>
+        <div class="campo">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="tua@email.it" required>
+        </div>
+
+        <h2>Dove spediamo</h2>
+        <div class="campo due">
+          <div>
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" placeholder="Maria" required>
+          </div>
+          <div>
+            <label for="cognome">Cognome</label>
+            <input type="text" id="cognome" placeholder="Rossi" required>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="paese">Paese</label>
+          <select id="paese" required></select>
+        </div>
+        <div class="campo">
+          <label for="via">Indirizzo</label>
+          <input type="text" id="via" placeholder="Via Roma 12" required>
+        </div>
+        <div class="campo">
+          <label for="via2">Scala, interno, citofono (facoltativo)</label>
+          <input type="text" id="via2" placeholder="Scala B, int. 4">
+        </div>
+        <div class="campo due">
+          <div>
+            <label for="citta">Città</label>
+            <input type="text" id="citta" placeholder="Milano" required>
+          </div>
+          <div>
+            <label for="cap">CAP</label>
+            <input type="text" id="cap" placeholder="20121" inputmode="numeric" required>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="stato">Provincia (sigla)</label>
+          <input type="text" id="stato" placeholder="MI" maxlength="2" pattern="[A-Za-z]{2}" title="Sigla della provincia, es. MI" autocapitalize="characters" required>
+        </div>
+        <div class="campo">
+          <label for="telefono">Telefono (per il corriere)</label>
+          <input type="tel" id="telefono" placeholder="333 1234567" required>
+        </div>
+
+        <h2>Pagamento</h2>
+        <div id="payment-element"><div class="caricamento">Carico i metodi di pagamento…</div></div>
+
+        <button class="paga" id="paga" type="submit" disabled>Paga ora <span id="totBtn"></span></button>
+        <div class="errore" id="errore"></div>
+        <div class="nota">Premendo “Paga ora” confermi l'ordine e accetti i <a href="terms.html" target="_blank">Termini di vendita</a> e le <a href="shipping.html#returns" target="_blank">condizioni di reso</a>. I tuoi dati sono trattati come indicato nella <a href="privacy.html" target="_blank">Privacy policy</a>.</div>
+        <div class="nota">🔒 Pagamento protetto da Stripe. I dati della carta non transitano mai dai nostri server.</div>
+      </form>
+    </div>
+
+    <div class="riepilogo">
+      <div class="righe" id="righe"><div class="var">Caricamento…</div></div>
+      <a class="modifica" href="index.html" id="modifica">Modifica il carrello</a>
+      <div class="tot-riga"><span>Subtotale</span><span id="subtotale">—</span></div>
+      <div class="tot-riga" id="rigaSconto" style="display:none"><span>Risparmio offerta</span><span class="gratis" id="sconto">—</span></div>
+      <div class="tot-riga"><span>Spedizione</span><span class="gratis">Gratuita</span></div>
+      <div class="tot-riga finale"><span>Totale</span><span id="totale">—</span></div>
+    </div>
+
+  </div>
+</div>
+
+
+<script src="catalogo.js"></script>
+<script src="carrello.js"></script>
+<script>
+// Stripe publishable key (public: it can live in the site code). Same Stripe account as the other stores.
+const STRIPE_PUBLIC_KEY = 'pk_live_51HUprcHeIz0GVO4KOlGb3ZdLrn4OfWrqgr7tjmMkFYiPK0RiaeM11B11CTFK67MptXSM47rhaZTfjq2F3e9W4xMO00HXznXO8v';
+
+// mercato Italia (dal 24/11/2026): si spedisce solo in Italia (+ San Marino e Vaticano)
+const PAESI = [['IT','Italia'],['SM','San Marino'],['VA','Città del Vaticano']];
+const selPaese = document.getElementById('paese');
+selPaese.innerHTML = PAESI.map(([c, n]) => `<option value="${c}">${n}</option>`).join('');
+selPaese.value = 'IT';
+
+const params = new URLSearchParams(location.search);
+const articoli = Carrello.leggi();
+if (!articoli.length) location.replace('index.html');
+
+const usd = CATALOGO.fmt;
+const mostraErrore = m => { const e = document.getElementById('errore'); e.textContent = m; e.style.display = 'block'; };
+
+const codice = params.get('codice') || undefined;   // only for the test order
+let stripe, elements;
+
+async function chiediServer(extra){
+  const r = await fetch('/api/create-payment-intent', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ articoli, codice, ...extra })
+  });
+  if(!r.ok) throw new Error('response ' + r.status);
+  return r.json();
+}
+
+async function avvia(){
+  stripe = Stripe(STRIPE_PUBLIC_KEY);
+
+  // quote only: nothing is created on Stripe until the customer clicks "Pay"
+  let dati;
+  try {
+    dati = await chiediServer({ solo_prezzo: true });
+  } catch(err){
+    const box = document.querySelector('#payment-element .caricamento');
+    if(box) box.textContent = 'Impossibile avviare il pagamento.';
+    mostraErrore('Qualcosa è andato storto. Ricarica la pagina o riprova tra poco.');
+    return;
+  }
+
+  const { importo, pieno, pct, righe, test } = dati;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+
+  // summary: numbers come from the server, not the browser
+  document.getElementById('righe').innerHTML = righe.map((r, i) => {
+    const prod = CATALOGO.prodotti[articoli[i].p];
+    return `<div class="riga-prod">
+      <div class="mini"><img src="${prod.foto[0]}" alt="" onerror="this.outerHTML='<span class=em>${prod.emoji}</span>'"></div>
+      <div><div class="nome">${esc(r.nome)}</div><div class="var">${esc(r.dettagli)}</div></div>
+      <div class="pr">${usd(r.prezzo)}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('modifica').onclick = e => { e.preventDefault(); Carrello.apri(); };
+  window.addEventListener('as-cart', () => location.reload());   // if the cart changes, recompute everything
+  document.getElementById('subtotale').textContent = usd(pieno);
+  document.getElementById('totale').textContent    = usd(importo);
+  document.getElementById('totBtn').textContent    = usd(importo);
+
+  if(pieno > importo){
+    document.querySelector('#rigaSconto span').textContent = test ? 'Ordine di prova' : 'Risparmio offerta';
+    document.getElementById('sconto').textContent = '− ' + usd(pieno - importo);
+    document.getElementById('rigaSconto').style.display = 'flex';
+  }
+
+  // modulo di pagamento nello stile del sito
+  elements = stripe.elements({
+    mode:'payment',
+    locale:'it',
+    amount: importo,
+    currency: CATALOGO.valuta_iso,
+    appearance:{
+      theme:'stripe',
+      variables:{
+        colorPrimary:'#14213d',
+        colorBackground:'#ffffff',
+        colorText:'#1d2433',
+        colorTextPlaceholder:'#a3acb9',
+        colorDanger:'#b42318',
+        fontFamily:'system-ui, Arial, sans-serif',
+        fontSizeBase:'17px',
+        borderRadius:'11px',
+        spacingUnit:'4px'
+      },
+      rules:{
+        '.Input':{ border:'2px solid #bfae8a', padding:'14px 15px', boxShadow:'none' },
+        '.Input:focus':{ border:'2px solid #14213d', boxShadow:'0 0 0 3px rgba(20,33,61,.15)' },
+        '.Label':{ color:'#14213d', fontWeight:'700', fontSize:'16px' },
+        '.Tab':{ border:'1px solid #bfae8a', boxShadow:'none' },
+        '.Tab--selected':{ border:'2px solid #14213d', color:'#14213d' }
+      }
+    }
+  });
+
+  const paymentElement = elements.create('payment', { layout:'tabs' });
+  const caric = document.querySelector('#payment-element .caricamento');
+  if(caric) caric.remove();
+  paymentElement.mount('#payment-element');
+
+  document.getElementById('paga').disabled = false;
+}
+
+function ripristinaBottone(){
+  const bottone = document.getElementById('paga');
+  bottone.disabled = false;
+  bottone.innerHTML = 'Paga ora <span id="totBtn">' + document.getElementById('totale').textContent + '</span>';
+}
+
+document.getElementById('form-pagamento').addEventListener('submit', async e => {
+  e.preventDefault();
+  if(!elements) return;
+
+  const bottone = document.getElementById('paga');
+  bottone.disabled = true;
+  bottone.innerHTML = '<span class="spinner"></span>Elaborazione…';
+  document.getElementById('errore').style.display = 'none';
+
+  // 1) validate the card details
+  const { error: erroreModulo } = await elements.submit();
+  if(erroreModulo){
+    mostraErrore(erroreModulo.message || 'Controlla i dati di pagamento.');
+    ripristinaBottone();
+    return;
+  }
+
+  // 2) only now the payment is created on Stripe
+  let clientSecret;
+  try {
+    ({ clientSecret } = await chiediServer({}));
+  } catch(err){
+    mostraErrore('Non riusciamo ad avviare il pagamento. Riprova tra poco.');
+    ripristinaBottone();
+    return;
+  }
+
+  const v = id => document.getElementById(id).value.trim();
+  // 3) confirm
+  const { error } = await stripe.confirmPayment({
+    elements,
+    clientSecret,
+    confirmParams:{
+      return_url: location.origin + '/thank-you.html',
+      receipt_email: v('email'),
+      shipping:{
+        name: v('nome') + ' ' + v('cognome'),
+        phone: v('telefono'),
+        address:{
+          line1:       v('via'),
+          line2:       v('via2') || undefined,
+          postal_code: v('cap'),
+          city:        v('citta'),
+          state:       v('stato').toUpperCase() || undefined,
+          country:     v('paese')
+        }
+      }
+    }
+  });
+
+  // we only get here if the payment did NOT go through
+  if(error){
+    mostraErrore(error.message || 'Pagamento non riuscito. Controlla i dati della carta.');
+    ripristinaBottone();
+  }
+});
+
+avvia();
+</script>
+<script defer src="https://pijamamania.it/ct.js" data-store="lucedifede"></script>
+</body>
+</html>

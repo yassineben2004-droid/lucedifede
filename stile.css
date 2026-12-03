@@ -1,0 +1,257 @@
+/* Luce di Fede — pensato per essere letto bene da tutti:
+   testo grande, contrasto alto, bottoni ampi, niente effetti che distraggono. */
+@font-face{font-family:'Lora';font-weight:600;font-display:swap;src:url(fonts/lora-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-weight:700;font-display:swap;src:url(fonts/lora-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Lato';font-weight:400;font-display:swap;src:url(fonts/lato-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Lato';font-weight:700;font-display:swap;src:url(fonts/lato-latin-700-normal.woff2) format('woff2')}
+
+:root{
+  --notte:#14213d;
+  --notte2:#0e1830;
+  --avorio:#fbf7ee;
+  --crema:#f3ebd9;
+  --bianco:#ffffff;
+  --testo:#1d2433;
+  --grigio:#4a5263;          /* contrasto 7:1 su bianco */
+  --linea:#e3d8c1;
+  --oro:#e2b558;             /* bottoni e decorazioni */
+  --oro-scuro:#7c5712;       /* testo dorato leggibile */
+  --verde:#1d6b45;
+  --verde-chiaro:#e5f2ea;
+  --font:'Lato',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  --serif:'Lora',Georgia,'Times New Roman',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{font-family:var(--font);font-size:18px;line-height:1.6;background:var(--avorio);color:var(--testo);-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+button,input,select,textarea{font-family:var(--font)}
+:focus-visible{outline:3px solid #2f6fd6;outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;color:var(--notte);line-height:1.2;letter-spacing:-.2px}
+h1{font-size:33px}
+h2{font-size:28px;text-align:center;margin-bottom:14px}
+h3{font-size:21px}
+@media(min-width:900px){h1{font-size:46px}h2{font-size:38px}}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.stretto{max-width:780px}
+section{padding:52px 0}
+.intro{text-align:center;max-width:640px;margin:0 auto 30px;color:var(--grigio)}
+.occhiello{display:block;text-align:center;font-weight:700;color:var(--oro-scuro);font-size:16px;margin-bottom:8px}
+
+/* ---------- testata ---------- */
+.topbar{background:var(--oro);color:var(--notte2);text-align:center;font-weight:700;font-size:15px;padding:9px 14px;line-height:1.4}
+header{background:var(--notte);position:sticky;top:0;z-index:20}
+.testa-in{display:flex;align-items:center;gap:34px;height:76px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.logo svg{width:40px;height:40px;flex:0 0 40px}
+.logo b{display:block;font-family:var(--serif);font-size:23px;line-height:1.1}
+.logo small{display:block;font-size:12px;color:var(--oro);font-weight:700;letter-spacing:.4px}
+header nav{display:none;gap:28px;margin-left:auto;margin-right:70px}
+header nav a{color:#fff;text-decoration:none;font-size:17px;padding:10px 0}
+header nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--oro)}
+@media(min-width:900px){header nav{display:flex}}
+.menu-tel{display:flex;justify-content:space-around;background:var(--notte2);padding:0 8px}
+.menu-tel a{color:#fff;text-decoration:none;font-size:16px;font-weight:700;padding:11px 6px}
+@media(min-width:900px){.menu-tel{display:none}}
+
+/* ---------- bottoni ---------- */
+.cta{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:60px;background:var(--oro);color:var(--notte2);border:0;border-radius:12px;padding:16px 28px;font-size:19px;font-weight:700;line-height:1.3;cursor:pointer;text-decoration:none}
+.cta:hover{background:#edc56e}
+.cta.largo{display:flex;width:100%}
+.cta.chiaro{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}
+.cta.chiaro:hover{background:rgba(255,255,255,.1)}
+
+/* ---------- apertura home ---------- */
+.apertura{background:var(--notte);color:#fff;padding:0}
+.apertura .dentro{display:grid;max-width:1100px;margin:0 auto}
+.apertura .foto{height:62vh;min-height:380px;max-height:620px;overflow:hidden}
+.apertura .foto img{width:100%;height:100%;object-fit:cover;object-position:center 12%}
+.apertura .testi{padding:30px 20px 44px;text-align:center}
+.apertura h1{color:#fff;margin-bottom:14px}
+.apertura p{color:#dfe3ec;font-size:19px;max-width:520px;margin:0 auto 24px}
+.apertura .azioni{display:grid;gap:12px;max-width:420px;margin:0 auto}
+@media(min-width:900px){
+  .apertura .dentro{grid-template-columns:1.1fr .9fr;align-items:center;gap:56px;padding:48px 20px}
+  .apertura .foto{order:2;height:660px;max-height:none;border-radius:18px}
+  .apertura .testi{text-align:left;padding:0}
+  .apertura p,.apertura .azioni{margin-left:0}
+}
+
+/* ---------- riquadro consegna ---------- */
+.consegna{display:flex;gap:14px;align-items:flex-start;background:var(--bianco);color:var(--testo);border:2px solid var(--linea);border-radius:14px;padding:16px;font-size:17px;line-height:1.5;text-align:left}
+.consegna .ico{font-size:26px;line-height:1.2}
+.consegna b{color:var(--notte)}
+.consegna .natale{display:block;margin-top:6px;font-weight:700}
+.consegna .natale.ok{color:var(--verde)}
+.consegna .natale.forse,.consegna .natale.no{color:#8a3a12}
+.fascia-consegna{padding:22px 0 0}
+
+/* ---------- tre passi / vantaggi ---------- */
+.passi{display:grid;gap:14px;counter-reset:passo;list-style:none}
+@media(min-width:800px){.passi{grid-template-columns:repeat(3,1fr)}}
+.passi li{counter-increment:passo;background:var(--bianco);border:1px solid var(--linea);border-radius:16px;padding:22px 20px}
+.passi li::before{content:counter(passo);display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--notte);color:var(--oro);font-family:var(--serif);font-weight:700;font-size:20px;margin-bottom:12px}
+.passi b,.vantaggi b{display:block;font-family:var(--serif);font-size:19px;color:var(--notte);margin-bottom:4px}
+.passi span,.vantaggi span.d{color:var(--grigio)}
+.vantaggi{display:grid;gap:14px}
+@media(min-width:700px){.vantaggi{grid-template-columns:repeat(2,1fr)}}
+.vantaggi>div{background:var(--bianco);border:1px solid var(--linea);border-radius:16px;padding:22px 20px}
+.vantaggi .em{display:block;font-size:30px;margin-bottom:6px}
+
+/* ---------- sei scene ---------- */
+.scene{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:800px){.scene{grid-template-columns:repeat(3,1fr);gap:20px}}
+.scene figure{background:var(--bianco);border:1px solid var(--linea);border-radius:14px;overflow:hidden}
+.scene img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.scene figcaption{padding:12px 14px 16px;font-size:16px;color:var(--grigio);line-height:1.45}
+.scene figcaption b{display:block;font-family:var(--serif);font-size:18px;color:var(--notte);margin-bottom:3px}
+
+/* ---------- offerte in home ---------- */
+.listino{display:grid;gap:18px;padding-top:12px}
+@media(min-width:800px){.listino{grid-template-columns:repeat(3,1fr);align-items:stretch}}
+.piano{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--bianco);border:2px solid var(--linea);border-radius:18px;padding:28px 22px 22px;text-align:center}
+.piano.evidenza{border-color:var(--oro-scuro);box-shadow:0 12px 30px rgba(20,33,61,.12)}
+.piano .quanto{font-family:var(--serif);font-weight:700;font-size:22px;color:var(--notte)}
+.piano .per{color:var(--grigio);font-size:16px}
+.piano .costo{font-family:var(--serif);font-weight:700;font-size:38px;color:var(--notte)}
+.piano .cad{font-size:16px;color:var(--grigio)}
+.piano .risp{align-self:center;background:var(--verde-chiaro);color:var(--verde);font-weight:700;font-size:16px;border-radius:8px;padding:5px 12px}
+.piano .cta{margin-top:auto}
+.piano .spazio{flex:1;min-height:12px}
+.tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--notte);color:#fff;font-size:14px;font-weight:700;padding:4px 14px;border-radius:999px}
+
+/* ---------- occasioni ---------- */
+.occasioni{display:grid;gap:14px}
+@media(min-width:700px){.occasioni{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.occasioni{grid-template-columns:repeat(3,1fr)}}
+.occasioni>div{background:var(--bianco);border:1px solid var(--linea);border-left:6px solid var(--oro);border-radius:12px;padding:20px}
+.occasioni p{color:var(--grigio);margin-top:6px}
+
+.versetto{background:var(--notte);color:#fff;text-align:center;padding:60px 0}
+.versetto blockquote{font-family:var(--serif);font-weight:600;font-size:28px;line-height:1.4}
+@media(min-width:900px){.versetto blockquote{font-size:36px}}
+.versetto cite{display:block;margin-top:12px;color:var(--oro);font-style:normal;font-weight:700}
+.alterna{background:var(--crema)}
+
+/* ---------- video ---------- */
+.filmato{max-width:380px;margin:0 auto;border-radius:18px;overflow:hidden;background:var(--notte)}
+.filmato video{width:100%;aspect-ratio:9/16;object-fit:cover}
+.nota-foto{text-align:center;font-size:15px;color:var(--grigio);margin-top:14px}
+
+/* ---------- pagina prodotto ---------- */
+.hero{display:grid;gap:24px;padding-top:20px}
+@media(min-width:900px){.hero{grid-template-columns:1fr 1fr;align-items:start;gap:48px;padding-top:34px}}
+.gallery{display:grid;gap:10px;min-width:0}
+@media(min-width:900px){.gallery{position:sticky;top:96px}}
+.shot{position:relative;border-radius:14px;overflow:hidden;background:var(--crema)}
+.shot img{width:100%;height:100%;object-fit:cover}
+.principale{aspect-ratio:3/4;touch-action:pan-y}
+@media(min-width:900px){.principale{max-height:calc(100vh - 220px);width:100%;max-width:calc((100vh - 220px) * .75);margin:0 auto}}
+#fotoMain{transition:opacity .18s}
+.frecce{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);display:flex;justify-content:space-between;padding:0 10px;pointer-events:none}
+.frecce button{pointer-events:auto;width:50px;height:50px;border-radius:50%;border:0;background:rgba(255,255,255,.93);color:var(--notte);font-size:26px;cursor:pointer;line-height:1}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(min-width:900px){.thumbs{grid-template-columns:repeat(8,1fr)}}
+.thumbs button{aspect-ratio:1/1;border:3px solid transparent;padding:0;cursor:pointer;border-radius:10px}
+.thumbs button.on{border-color:var(--oro-scuro)}
+.manca{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--grigio);background:var(--crema)}
+.scheda{min-width:0}
+.scheda h1{margin-bottom:8px}
+.scheda .riassunto{color:var(--grigio);margin-bottom:14px}
+.prezzo-top{font-family:var(--serif);font-weight:700;font-size:34px;color:var(--notte);margin-bottom:14px}
+.prezzo-top small{display:block;font-family:var(--font);font-weight:400;font-size:16px;color:var(--grigio)}
+.punti{list-style:none;margin:0 0 22px}
+.punti li{position:relative;padding:5px 0 5px 32px}
+.punti li::before{content:"✓";position:absolute;left:2px;color:var(--verde);font-weight:700;font-size:20px}
+.passo-titolo{font-family:var(--serif);font-weight:700;font-size:21px;color:var(--notte);margin-bottom:16px}
+.offerte{display:grid;gap:14px;margin-bottom:18px}
+.offerta{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--bianco);border:2px solid #bfae8a;border-radius:14px;padding:18px 16px;cursor:pointer;color:var(--testo);font-size:18px}
+.offerta.on{border-color:var(--notte);border-width:3px;padding:17px 15px;background:#fffaf0}
+.radio{flex:0 0 26px;height:26px;border-radius:50%;border:2px solid #7d7a70;position:relative}
+.offerta.on .radio{border-color:var(--notte)}
+.offerta.on .radio::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--notte)}
+.offerta .cosa{flex:1;min-width:0;display:block}
+.offerta .t{display:block;font-weight:700;font-size:19px;color:var(--notte)}
+.offerta .s{display:block;font-size:15px;color:var(--grigio);line-height:1.35}
+.offerta .risp{display:inline-block;margin-top:6px;background:var(--verde-chiaro);color:var(--verde);font-size:15px;font-weight:700;padding:2px 9px;border-radius:6px}
+.offerta .prezzi{text-align:right;white-space:nowrap;display:block}
+.offerta .p{display:block;font-weight:700;font-size:21px;color:var(--notte)}
+.offerta .cad{display:block;font-size:14px;color:var(--grigio)}
+.offerta .tag{left:auto;right:14px;transform:none;font-size:13px;top:-12px}
+.barrato{text-decoration:line-through;opacity:.6;font-weight:400;font-size:.75em;margin-right:6px}
+.scheda .consegna{margin:0 0 16px}
+.pagamenti{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin-top:14px}
+.pagamenti span{border:1px solid var(--linea);background:var(--bianco);border-radius:6px;padding:4px 10px;font-size:13px;font-weight:700;color:#333c4f}
+.sicuro{text-align:center;font-size:16px;color:var(--grigio);margin-top:12px}
+.info-acc{margin-top:20px}
+
+/* ---------- domande ---------- */
+details{border-bottom:1px solid var(--linea)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:14px;cursor:pointer;list-style:none;padding:19px 0;font-family:var(--serif);font-weight:600;font-size:19px;color:var(--notte)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:28px;line-height:1;color:var(--oro-scuro)}
+details[open] summary::after{content:"–"}
+details p{color:var(--grigio);padding-bottom:18px}
+details a{color:var(--oro-scuro);font-weight:700}
+
+.aiuto{text-align:center;background:var(--bianco);border:2px solid var(--linea);border-radius:18px;padding:30px 20px}
+.aiuto p{color:var(--grigio);margin:6px auto 18px;max-width:520px}
+.aiuto .cta{background:var(--notte);color:#fff;word-break:break-word}
+
+/* ---------- piè di pagina ---------- */
+footer{background:var(--notte2);color:#cdd3e0;text-align:center;padding:44px 0 40px;font-size:16px}
+footer .logo{justify-content:center;margin-bottom:20px;text-align:left}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px}
+footer nav a{color:#fff;padding:8px 0}
+.recedi{display:inline-block;margin:18px 0 4px;border:2px solid var(--oro);border-radius:10px;padding:12px 22px;color:#fff;font-weight:700;text-decoration:none}
+.ragione{margin-top:18px;font-size:14px;line-height:1.8;color:#b7bfd1}
+footer .pagamenti{margin-top:16px}
+
+/* barra di acquisto (telefono) */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:2px solid var(--linea);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;transform:translateY(130%);visibility:hidden;transition:.25s}
+.sticky.on{transform:none;visibility:visible}
+.sticky .p{font-weight:700;font-size:20px;white-space:nowrap;color:var(--notte);line-height:1.2}
+.sticky .p small{display:block;font-size:13px;font-weight:400;color:var(--grigio)}
+.sticky .cta{flex:1;min-height:54px;padding:10px 14px;font-size:17px}
+@media(min-width:900px){.sticky{display:none}}
+@media(max-width:899px){body[data-prodotto] footer{padding-bottom:120px}}
+
+/* ---------- pagine di testo (termini, privacy, resi…) ---------- */
+.testo{max-width:780px;margin:0 auto;padding:36px 20px 64px}
+.testo h1{margin-bottom:8px}
+.testo h2{text-align:left;font-size:23px;margin:34px 0 10px}
+.testo p,.testo li{color:var(--grigio)}
+.testo p{margin-bottom:14px}
+.testo ul,.testo ol{margin:0 0 16px 24px}
+.testo li{margin-bottom:8px}
+.testo strong{color:var(--testo)}
+.testo a{color:var(--oro-scuro);font-weight:700}
+.testo a.cta{color:var(--notte2)}
+.testo .agg{font-size:15px;margin-bottom:26px}
+.riquadro{background:var(--bianco);border:2px solid var(--linea);border-radius:14px;padding:18px 20px;margin:18px 0}
+.riquadro p:last-child{margin-bottom:0}
+
+/* ---------- moduli ---------- */
+.campo{margin-bottom:18px}
+.campo label{display:block;font-weight:700;margin-bottom:6px;color:var(--notte)}
+.campo input,.campo textarea,.campo select{width:100%;background:#fff;border:2px solid #bfae8a;border-radius:10px;padding:14px;font-size:18px;color:var(--testo)}
+.campo .aiutino{display:block;font-size:15px;color:var(--grigio);margin-top:4px}
+.esito{border-radius:12px;padding:16px 18px;margin-top:16px;font-weight:700}
+.esito.ok{background:var(--verde-chiaro);color:var(--verde)}
+.esito.no{background:#fdeceb;color:#9c1f14}
+.nascosto,[hidden]{display:none!important}
+
+/* ---------- biglietto stampabile ---------- */
+.biglietto{aspect-ratio:3/4;max-width:420px;margin:24px auto;background:#fffdf8;border:2px solid var(--oro-scuro);outline:1px solid var(--oro-scuro);outline-offset:-12px;border-radius:6px;padding:38px 30px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+.biglietto svg{width:64px;height:64px}
+.biglietto .a{font-family:var(--serif);font-weight:700;font-size:23px;color:var(--notte)}
+.biglietto .m{font-family:var(--serif);font-weight:600;font-size:18px;white-space:pre-line;overflow-wrap:anywhere;color:var(--testo)}
+.biglietto .v{font-size:14px;color:var(--oro-scuro);font-weight:700}
+@media print{
+  body{background:#fff}
+  header,footer,.menu-tel,.topbar,.non-stampare,.cart-btn,.cart-pan,.cart-velo{display:none!important}
+  .testo{padding:0}
+  .biglietto{margin:0 auto;width:105mm;max-width:105mm;height:140mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}

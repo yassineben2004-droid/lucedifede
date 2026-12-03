@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<title>Ordine confermato — Luce di Fede</title>
+<script src="https://js.stripe.com/v3/"></script>
+<style>
+:root{--notte:#14213d;--sabbia:#fbf7ee;--corallo:#e2b558;--testo:#1d2433;--grigio:#4a5263}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;background:var(--sabbia);color:var(--testo);
+display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;text-align:center;line-height:1.55}
+.box{max-width:440px;background:#fff;border:1px solid #e7dfd2;border-radius:20px;padding:34px 26px;box-shadow:0 12px 34px rgba(11,31,61,.07)}
+.cerchio{width:74px;height:74px;border-radius:50%;
+display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 auto 20px}
+h1{font-size:26px;font-weight:800;letter-spacing:-.7px;margin-bottom:12px;color:var(--notte)}
+p{color:var(--grigio);font-size:18px;margin-bottom:10px}
+.btn{display:inline-block;margin-top:20px;background:var(--corallo);color:#0e1830;
+padding:16px 30px;border-radius:13px;font-weight:800;text-decoration:none;font-size:18px}
+.marchio{margin-top:28px;display:inline-block;background:var(--notte);color:#fff;font-family:Georgia,serif;font-weight:700;border-radius:12px;padding:10px 16px}
+.attesa{color:var(--grigio)}
+</style>
+</head>
+<body data-no-cart>
+<div class="box" id="box">
+  <div class="attesa">Controllo il pagamento…</div>
+</div>
+
+<script src="catalogo.js"></script>
+<script src="carrello.js"></script>
+<script>
+const STRIPE_PUBLIC_KEY = 'pk_live_51HUprcHeIz0GVO4KOlGb3ZdLrn4OfWrqgr7tjmMkFYiPK0RiaeM11B11CTFK67MptXSM47rhaZTfjq2F3e9W4xMO00HXznXO8v';
+
+const stripe = Stripe(STRIPE_PUBLIC_KEY);
+const clientSecret = new URLSearchParams(location.search).get('payment_intent_client_secret');
+const box = document.getElementById('box');
+
+function mostra(icona, titolo, testo, colore){
+  box.innerHTML =
+    '<div class="cerchio" style="background:' + colore + '">' + icona + '</div>' +
+    '<h1>' + titolo + '</h1>' +
+    '<p>' + testo + '</p>' +
+    '<a class="btn" href="index.html">Torna al negozio</a>' +
+    '<div><span class="marchio">✝ Luce di Fede</span></div>';
+}
+
+if(!clientSecret){
+  mostra('🛒', 'Nessun ordine da mostrare', 'Sembra che tu sia arrivato qui per sbaglio.', '#e7f2fc');
+} else {
+  stripe.retrievePaymentIntent(clientSecret).then(({ paymentIntent }) => {
+    switch(paymentIntent && paymentIntent.status){
+      case 'succeeded':
+        Carrello.svuota();   // order placed: the cart starts empty again
+        mostra('✓', 'Ordine confermato!',
+          'Grazie, abbiamo ricevuto il pagamento. Ti stiamo mandando l\'email di conferma e riceverai il numero di tracciamento appena il pacco parte.',
+          '#e6f6ee');
+        // send the confirmation email (the server checks with Stripe that the payment is real)
+        fetch('/api/conferma-ordine', {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({ id: paymentIntent.id })
+        }).catch(() => {});
+        break;
+      case 'processing':
+        mostra('⏳', 'Pagamento in elaborazione',
+          'La tua banca sta confermando la transazione. Ti scriviamo appena è tutto a posto.',
+          '#fff6dc');
+        break;
+      default:
+        mostra('✕', 'Pagamento non riuscito',
+          'Non siamo riusciti ad addebitare la carta. Non ti è stato preso nessun importo: puoi riprovare quando vuoi.',
+          '#fff0f0');
+    }
+  });
+}
+</script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="https://pijamamania.it/ct.js" data-store="lucedifede"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "lucedifede",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Luce di Fede - oggetti di fede (Italia) con checkout Stripe integrato",
+  "dependencies": {
+    "nodemailer": "^6.9.0",
+    "stripe": "^17.0.0"
+  }
+}

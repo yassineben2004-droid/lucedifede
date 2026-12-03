@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recedere dal contratto — Luce di Fede</title>
+<meta name="description" content="Recedere dal contratto di Luce di Fede.">
+<meta name="theme-color" content="#14213d">
+<link rel="canonical" href="https://lucedifede.it/recesso">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Luce di Fede">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://lucedifede.it/recesso">
+<meta property="og:title" content="Recedere dal contratto — Luce di Fede">
+<meta property="og:description" content="Recedere dal contratto di Luce di Fede.">
+<meta property="og:image" content="https://lucedifede.it/img/og.jpg">
+<link rel="preload" href="fonts/lora-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<header><div class="wrap testa-in"><a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#e2b558" stroke-width="1.6" stroke-linecap="round" opacity=".8"><path d="M8 5l4 4M32 5l-4 4M8 27l4-4M32 27l-4-4"/></g><path d="M17.500 3h5v10h9v5h-9v19h-5V18h-9v-5h9z" fill="#e2b558"/></svg><span><b>Luce di Fede</b><small>OGGETTI DI FEDE</small></span></a><nav><a href="croce-di-luce.html">La Croce di Luce</a><a href="index.html#idee-regalo">Idee regalo</a><a href="index.html#domande">Domande</a><a href="contact.html">Contatti</a></nav></div></header>
+<div class="menu-tel"><a href="croce-di-luce.html">La croce</a><a href="index.html#idee-regalo">Idee regalo</a><a href="contact.html">Aiuto</a></div>
+<main class="testo">
+<h1>Recedere dal contratto qui</h1>
+<p>Hai 14 giorni dalla consegna. Compila i campi, premi «Continua» e poi «Conferma recesso». Ti mandiamo subito un’email di ricevuta con data e ora.</p>
+<form id="recesso" novalidate>
+  <div id="passo1">
+    <div class="campo"><label for="nome">Nome e cognome</label><input id="nome" name="nome" autocomplete="name" maxlength="80" required></div>
+    <div class="campo"><label for="ordine">Numero d’ordine</label><input id="ordine" name="ordine" maxlength="20" required><span class="aiutino">È nell’email di conferma e inizia con LF-</span></div>
+    <div class="campo"><label for="email">La tua email, per la ricevuta</label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" required></div>
+    <div class="campo"><label for="note">Vuoi aggiungere qualcosa? (facoltativo)</label><textarea id="note" name="note" rows="3" maxlength="500"></textarea></div>
+    <input class="nascosto" name="sito" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="cta largo" type="submit">Continua</button>
+  </div>
+  <div id="passo2" hidden>
+    <div class="riquadro"><p><strong>Controlla e conferma.</strong></p><p id="riepilogo" style="white-space:pre-line"></p></div>
+    <button class="cta largo" type="button" id="conferma">Conferma recesso</button>
+    <p style="margin-top:14px"><a href="#" id="indietro">Torna a modificare</a></p>
+  </div>
+  <div id="esito" role="status"></div>
+</form>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#e2b558" stroke-width="1.6" stroke-linecap="round" opacity=".8"><path d="M8 5l4 4M32 5l-4 4M8 27l4-4M32 27l-4-4"/></g><path d="M17.500 3h5v10h9v5h-9v19h-5V18h-9v-5h9z" fill="#e2b558"/></svg><span><b>Luce di Fede</b><small>OGGETTI DI FEDE</small></span></a>
+    <nav>
+      <a href="croce-di-luce.html">La Croce di Luce</a>
+      <a href="biglietto.html">Biglietto di auguri</a>
+      <a href="shipping.html">Spedizioni e resi</a>
+      <a href="terms.html">Termini di vendita</a>
+      <a href="privacy.html">Privacy e cookie</a>
+      <a href="contact.html">Contatti</a>
+    </nav>
+    <a class="recedi" href="recesso.html">Recedere dal contratto qui</a>
+    <div class="ragione">
+      Luce di Fede<br>
+      Email: <a href="mailto:info@lucedifede.it">info@lucedifede.it</a> · Prezzi in euro, IVA inclusa<br>
+      Le immagini sono ambientazioni illustrative realizzate in digitale: colori, luce e proporzioni possono variare leggermente.
+    </div>
+    <div class="pagamenti"><span>VISA</span><span>Mastercard</span><span>American Express</span><span>Apple Pay</span><span>Google Pay</span></div>
+  </div>
+</footer>
+<script src="catalogo.js"></script>
+<script src="carrello.js"></script>
+<script>
+(function () {
+  var f = document.getElementById('recesso'), uno = document.getElementById('passo1'), due = document.getElementById('passo2'), esito = document.getElementById('esito');
+  function dati() { var d = {}; new FormData(f).forEach(function (v, k) { d[k] = String(v).trim(); }); return d; }
+  function mostra(ok, testo) { esito.className = 'esito ' + (ok ? 'ok' : 'no'); esito.textContent = testo; }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault(); esito.className = ''; esito.textContent = '';
+    if (!f.reportValidity()) return;
+    var d = dati();
+    document.getElementById('riepilogo').textContent = 'Io, ' + d.nome + ', comunico il recesso dal contratto relativo all’ordine ' + d.ordine + '.\nRicevuta a: ' + d.email + (d.note ? '\nNote: ' + d.note : '');
+    uno.hidden = true; due.hidden = false; window.scrollTo(0, 0);
+  });
+  document.getElementById('indietro').onclick = function (e) { e.preventDefault(); due.hidden = true; uno.hidden = false; };
+  document.getElementById('conferma').onclick = function () {
+    var b = this; b.disabled = true; b.textContent = 'Invio in corso…';
+    fetch('/api/recesso', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dati()) })
+      .then(function (r) { if (!r.ok) throw 0; due.hidden = true; mostra(true, 'Recesso inviato. Ti abbiamo mandato la ricevuta via email (controlla anche la posta indesiderata).'); })
+      .catch(function () { b.disabled = false; b.textContent = 'Conferma recesso'; mostra(false, 'Non siamo riusciti a inviare. Riprova, oppure scrivi a info@lucedifede.it: vale ugualmente.'); });
+  };
+})();
+</script>
+<!-- Vercel Web Analytics (senza cookie) + Centrale -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="https://pijamamania.it/ct.js" data-store="lucedifede"></script>
+</body>
+</html>

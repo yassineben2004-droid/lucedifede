@@ -1,0 +1,8 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/products/:resto*", "destination": "/croce-di-luce", "permanent": false },
+    { "source": "/collections/:resto*", "destination": "/", "permanent": false },
+    { "source": "/pages/:resto*", "destination": "/", "permanent": false }
+  ]
+}
