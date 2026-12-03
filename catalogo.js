@@ -97,38 +97,6 @@ CATALOGO.totale = function (articoli) {
   return { righe, pieno, pct, importo, sconto: pieno - importo, confronto };
 };
 
-/* ---------- date di consegna stimate (giorni lavorativi italiani) ---------- */
-const FESTE = ['01-01', '01-06', '04-25', '05-01', '06-02', '08-15', '11-01', '12-08', '12-25', '12-26'];
-const due = n => String(n).padStart(2, '0');
-function dopoLavorativi(da, n) {
-  const d = new Date(da.getFullYear(), da.getMonth(), da.getDate(), 12);
-  while (n > 0) {
-    d.setDate(d.getDate() + 1);
-    const g = d.getDay();
-    if (g !== 0 && g !== 6 && !FESTE.includes(due(d.getMonth() + 1) + '-' + due(d.getDate()))) n--;
-  }
-  return d;
-}
-const GIORNI = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
-const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
-const dataIt = d => GIORNI[d.getDay()] + ' ' + d.getDate() + ' ' + MESI[d.getMonth()];
-
-CATALOGO.consegna = function (oggi) {
-  oggi = oggi || new Date();
-  const s = CATALOGO.spedizione;
-  const da = dopoLavorativi(oggi, s.preparazione[0] + s.consegna[0]);
-  const a = dopoLavorativi(oggi, s.preparazione[1] + s.consegna[1]);
-  // Natale: detto con onestà, in base alla stima
-  let natale = '';
-  const y = oggi.getFullYear(), vigilia = new Date(y, 11, 24, 23, 59);
-  if (oggi >= new Date(y, 9, 1) && oggi <= vigilia) {
-    if (a <= vigilia) natale = 'ok';
-    else if (da <= vigilia) natale = 'forse';
-    else natale = 'no';
-  }
-  return { da, a, testo: 'tra ' + dataIt(da) + ' e ' + dataIt(a), natale };
-};
-
 if (typeof module !== 'undefined' && module.exports) module.exports = CATALOGO;
 else root.CATALOGO = CATALOGO;
 

@@ -22,7 +22,6 @@ Numeri d'ordine: LF-xxxxxxxx.
 | `api/create-payment-intent.js` | Calcola il prezzo sul server e crea il pagamento |
 | `api/conferma-ordine.js` | Email di conferma al cliente + copia dell'ordine a te |
 | `api/recesso.js` | Funzione "Recedere dal contratto qui" (art. 54-bis Codice del consumo) |
-| `consegna.js` | Stima di consegna calcolata ogni giorno (festivi esclusi, avviso Natale onesto) |
 
 ## Variabili d'ambiente su Vercel
 - `STRIPE_SECRET_KEY` — la `sk_live_` dello stesso account Stripe degli altri store
@@ -41,3 +40,7 @@ Numeri d'ordine: LF-xxxxxxxx.
 
 Immagini e video sono ricavati dalle clip generate con AI per la pagina Instagram.
 Niente recensioni finte, prezzi barrati gonfiati o "fatto a mano".
+
+## Regola sulla consegna
+
+Mai date stimate, banner, countdown o avvisi su Natale. I tempi stanno solo nella FAQ "Quanto ci vorrà per il mio pacco?" (oltre alle pagine legali).

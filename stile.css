@@ -79,14 +79,6 @@ header nav a:hover{text-decoration:underline;text-underline-offset:6px;text-deco
   .apertura p,.apertura .azioni{margin-left:0}
 }
 
-/* ---------- riquadro consegna ---------- */
-.consegna{display:flex;gap:14px;align-items:flex-start;background:var(--bianco);color:var(--testo);border:2px solid var(--linea);border-radius:14px;padding:16px;font-size:17px;line-height:1.5;text-align:left}
-.consegna .ico{font-size:26px;line-height:1.2}
-.consegna b{color:var(--notte)}
-.consegna .natale{display:block;margin-top:6px;font-weight:700}
-.consegna .natale.ok{color:var(--verde)}
-.consegna .natale.forse,.consegna .natale.no{color:#8a3a12}
-.fascia-consegna{padding:22px 0 0}
 
 /* ---------- tre passi / vantaggi ---------- */
 .passi{display:grid;gap:14px;counter-reset:passo;list-style:none}
@@ -181,7 +173,6 @@ header nav a:hover{text-decoration:underline;text-underline-offset:6px;text-deco
 .offerta .cad{display:block;font-size:14px;color:var(--grigio)}
 .offerta .tag{left:auto;right:14px;transform:none;font-size:13px;top:-12px}
 .barrato{text-decoration:line-through;opacity:.6;font-weight:400;font-size:.75em;margin-right:6px}
-.scheda .consegna{margin:0 0 16px}
 .pagamenti{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin-top:14px}
 .pagamenti span{border:1px solid var(--linea);background:var(--bianco);border-radius:6px;padding:4px 10px;font-size:13px;font-weight:700;color:#333c4f}
 .sicuro{text-align:center;font-size:16px;color:var(--grigio);margin-top:12px}

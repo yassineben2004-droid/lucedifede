@@ -50,7 +50,7 @@ const OCCASIONI = [
 
 const GIORNI = `${C.spedizione.consegna[0]}-${C.spedizione.consegna[1]}`;
 const FAQ = [
-  ['Quando arriva?', `Prepariamo l’ordine in ${C.spedizione.preparazione.join('-')} giorni lavorativi, poi la consegna richiede ${GIORNI} giorni lavorativi. La spedizione è gratuita in tutta Italia e ricevi il numero di tracciamento via email appena il pacco parte.`],
+  ['Quanto ci vorrà per il mio pacco?', `La consegna richiede indicativamente ${GIORNI} giorni lavorativi, più ${C.spedizione.preparazione.join('-')} giorni di preparazione dell’ordine. Ricevi il numero di tracciamento via email appena il pacco parte.`],
   ['Come si accende?', 'Con il telecomando senza fili: un tocco per accendere la luce calda, un tocco per spegnerla.'],
   ['Come si pagano due o tre croci?', `L’offerta si applica da sola: 2 croci ${fmt(C.totale([{p:'croce'},{p:'croce'}]).importo)}, 3 croci ${fmt(C.totale([{p:'croce'},{p:'croce'},{p:'croce'}]).importo)}. Non serve nessun codice. Un ordine viene spedito a un solo indirizzo.`],
   ['È un regalo: posso spedirla direttamente a chi la riceve?', 'Sì. Al pagamento inserisci nome e indirizzo di chi la riceve e la tua email. Puoi anche preparare e stampare un <a href="biglietto.html">biglietto di auguri</a> da consegnare di persona.'],
@@ -214,10 +214,6 @@ ${HEADER}
   </div>
 </section>
 
-<div class="fascia-consegna"><div class="wrap stretto"><div class="consegna" data-consegna>
-  <span class="ico">🚚</span><span><b>Spedizione gratuita</b> in tutta Italia. Consegna in ${GIORNI} giorni lavorativi.</span>
-</div></div></div>
-
 ${sezScene}
 
 <section class="alterna" id="offerte-home">
@@ -268,7 +264,6 @@ ${sezAiuto}
 
 ${FOOTER}
 
-${script('consegna.js')}
 ${ANALYTICS}
 </body>
 </html>
@@ -310,15 +305,12 @@ ${HEADER}
       <div class="passo-titolo">Quante croci desideri?</div>
       <div class="offerte" id="offerte" role="radiogroup" aria-label="Quante croci"></div>
 
-      <div class="consegna" data-consegna><span class="ico">🚚</span><span><b>Spedizione gratuita.</b> Consegna in ${GIORNI} giorni lavorativi.</span></div>
-
       <button class="cta largo" id="compra" type="button">Aggiungi al carrello</button>
       <p class="sicuro">🔒 Pagamento sicuro · senza creare un account</p>
       ${PAGAMENTI}
 
       <div class="info-acc">
         <details open><summary>Com’è fatta</summary><p>${t.sub}</p></details>
-        <details><summary>Spedizione</summary><p>Prepariamo l’ordine in ${C.spedizione.preparazione.join('-')} giorni lavorativi, poi la consegna richiede ${GIORNI} giorni lavorativi. Tracciamento via email.</p></details>
         <details><summary>Reso e garanzia</summary><p>14 giorni dalla consegna per recedere (reso a carico del cliente) e garanzia legale di 24 mesi. <a href="shipping.html#returns">Tutti i dettagli</a>.</p></details>
       </div>
     </div>
@@ -343,7 +335,7 @@ ${FOOTER}
   <button class="cta" id="compra2" type="button">Aggiungi al carrello</button>
 </div>
 
-${script('consegna.js', 'pagina-prodotto.js')}
+${script('pagina-prodotto.js')}
 ${ANALYTICS}
 </body>
 </html>

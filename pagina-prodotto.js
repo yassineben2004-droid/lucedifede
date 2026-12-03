@@ -1,4 +1,4 @@
-/* Pagina prodotto: offerte 1/2/3, stima di consegna, galleria, carrello.
+/* Pagina prodotto: offerte 1/2/3, galleria, carrello.
    Il prodotto lo dice <body data-prodotto="...">. I prezzi arrivano da catalogo.js. */
 (function () {
 const C = window.CATALOGO;
